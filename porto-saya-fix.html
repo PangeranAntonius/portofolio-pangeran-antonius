@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangeran Antonius — Electronics & IoT Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #EFECE6;
+      --text: #1A1A18;
+      --text-muted: #5F5E57;
+      --border: #E2E0D8;
+      --accent: #3D4A3E;
+      --accent-soft: #E5E8E4;
+      --sidebar-w: 220px;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1E1E1C;
+      --text: #EDEBE4;
+      --text-muted: #9C9A90;
+      --border: #2C2C29;
+      --accent: #8BA08D;
+      --accent-soft: #222823;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Tombol Buka / Tutup Sidebar */
+    .sidebar-toggle {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 1000;
+      width: 36px;
+      height: 36px;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s, background-color 0.25s;
+    }
+
+    .sidebar-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sidebar Kiri Vertikal */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background-color: var(--bg);
+      border-right: 1px solid var(--border);
+      padding: 76px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 500;
+      transform: translateX(0);
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sidebar nav a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0 4px 10px;
+      margin-left: -10px;
+      border-left: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .sidebar nav a:hover {
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    .sidebar nav a.active {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: var(--accent);
+    }
+
+    /* Kondisi Sidebar Tertutup */
+    body.sidebar-closed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    body.sidebar-closed .main-wrapper {
+      margin-left: 0;
+    }
+
+    .btn-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: fit-content;
+    }
+
+    .btn-mono:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout Konten Utama */
+    .main-wrapper {
+      margin-left: var(--sidebar-w);
+      transition: margin-left 0.25s ease;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 7vw, 72px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-top: 24px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent);
+      color: #F7F6F2;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #141413;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .meta-table {
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Experience Timeline */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .exp-role {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .exp-org {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Project Archive & Filter */
+    .filter-bar {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tech-list {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Spec Sheet */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .spec-col h3 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .spec-col ul {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .spec-col li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+    }
+
+    /* Awards */
+    .award-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .award-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .award-year {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .award-title {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .award-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .award-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-link {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      transition: border-color 0.2s;
+    }
+
+    .modal-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .hero {
+        padding-top: 76px;
+      }
+      .hero-grid,
+      .exp-item,
+      .project-grid,
+      .spec-grid,
+      .award-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .award-badge {
+        justify-self: start;
+      }
+    }
+
+    @media print {
+      .sidebar, .sidebar-toggle, .hero-actions, .filter-bar, .modal-backdrop {
+        display: none !important;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section, .hero {
+        padding: 24px 0;
+      }
+      .project-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ <!-- Tombol Buka / Tutup Sidebar -->
+ <button class="sidebar-toggle" id="sidebarToggle" type="button" title="Tutup Sidebar" aria-label="Tutup sidebar" type="button" title="Buka sidebar" aria-label="Buka sidebar" >☰</button>
+ <!-- Sidebar Navigasi Kiri -->
+  <aside class="sidebar" id="sidebar">
+    <nav id="sidebarNav">
+      <a href="#beranda" class="active">Halaman Utama</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#proyek">Arsip Proyek</a>
+      <a href="#spesifikasi">Kompetensi</a>
+      <a href="#prestasi">Prestasi</a>
+    </nav>
+    <button class="btn-mono" id="themeToggle" type="button">Dark</button>
+  </aside>
+
+  <!-- Konten Utama -->
+  <div class="main-wrapper">
+    <main class="container">
+      <!-- Hero -->
+      <section class="hero" id="beranda">
+        <span class="eyebrow">D-IV Teknik Elektronika · Universitas Negeri Yogyakarta</span>
+        <h1>Pangeran Antonius</h1>
+        <div class="hero-grid">
+          <div>
+            <p class="lead">
+                Saya adalah lulusan D4 Teknik Elektronika dari Universitas Negeri Yogyakarta dengan pengalaman langsung di bidang perakitan perangkat keras industri, integrasi sensor lapangan, sistem tertanam (embedded systems), serta pemeliharaan sistem MEP.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="openContact" type="button">Hubungi / Tautan</button>
+              <button class="btn-mono" onclick="window.print()" type="button">Cetak CV (PDF)</button>
+            </div>
+          </div>
+          <div class="meta-table">
+            <div class="meta-row">
+              <span class="meta-label">Basis</span>
+              <span>Jakarta, Indonesia</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Status</span>
+              <span>IoT Engineer</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Lulus</span>
+              <span>2025 (Fresh Graduate)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Fokus</span>
+              <span>IoT · Embedded · Hardware</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="pengalaman">
+        <div class="section-header">
+          <h2>Pengalaman</h2>
+          <span class="section-index">01 / RIWAYAT KERJA</span>
+        </div>
+        <div>
+          <div class="exp-item">
+            <div class="exp-date">2026 — Sekarang</div>
+            <div>
+              <div class="exp-role">IoT Engineer</div>
+              <div class="exp-org">Sharpmapping</div>
+              <p class="exp-desc">
+                Mengelola perakitan perangkat keras, pengadaan komponen, dan instalasi lapangan termasuk unit lampu strobo peringatan, panel box &amp; data logger AFM, sensor kemiringan (incline), unit RFID, Automatic Weather Station (AWS), Dtrack, DCAM, sensor DO &amp; alga, serta pemeliharaan Raspberry Pi untuk berbagai site (KPP Inde, KPP Rantau, KPP AGMR, KPP AOCB, ABH, Mitrabara Site Malinau).
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Des 2025 — Jun 2026</div>
+            <div>
+              <div class="exp-role">MEP Mechanic &amp; Engineering Intern (MagangHub Kemnaker)</div>
+              <div class="exp-org">The Dharmawangsa Jakarta</div>
+              <p class="exp-desc">
+                Menangani laporan energi harian (listrik, air, gas), penyelesaian keluhan teknis, pemeliharaan HVAC/FCU/Semi AHU dan AC standing 5PK R32, perbaikan perpipaan boiler &amp; chiller, instalasi kelistrikan acara, serta perbaikan sipil ringan.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Magang Industri</div>
+            <div>
+              <div class="exp-role">Engineering Division Intern</div>
+              <div class="exp-org">Hotel Hyatt Regency Yogyakarta</div>
+              <p class="exp-desc">
+                Mendukung operasional perbaikan dan pemeliharaan fasilitas hotel, sistem HVAC, serta pengelolaan laporan harian konsumsi energi gas, air, dan listrik.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Magang Industri</div>
+            <div>
+              <div class="exp-role">Support Engineer Intern</div>
+              <div class="exp-org">PT. Avant Solusi Servispro</div>
+              <p class="exp-desc">
+                Melakukan pemeliharaan dan perbaikan perangkat mesin fotokopi serta printer operasional, sekaligus mengelola rekapitulasi data layanan perusahaan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="proyek">
+        <div class="section-header">
+          <h2>Arsip Proyek</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter Proyek">
+            <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+            <button class="filter-btn" data-filter="iot" type="button">IoT</button>
+            <button class="filter-btn" data-filter="robotika" type="button">Robotika</button>
+            <button class="filter-btn" data-filter="diy" type="button">DIY / Prototyping</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" data-category="iot">
+            <div>
+              <span class="project-cat">IoT · Tugas Akhir Skripsi (2025)</span>
+              <h3 class="project-title">Sistem Pemantauan Polusi Udara Area Traffic Light</h3>
+              <p class="project-desc">
+                Sistem pemantauan kualitas udara berbasis IoT menggunakan algoritma Mamdani Fuzzy Logic untuk klasifikasi status udara, dilengkapi tampilan lokal LCD I2C, alarm buzzer, dan aplikasi mobile real-time.
+              </p>
+            </div>
+            <div class="tech-list">ESP32 · MQ-135 · Fuzzy Mamdani · Firebase · MIT App Inventor</div>
+          </article>
+
+          <article class="project-card" data-category="iot">
+            <div>
+              <span class="project-cat">IoT · Pengabdian Masyarakat (KKN)</span>
+              <h3 class="project-title">Monitoring Suhu &amp; Kelembapan Tanah/Udara Real-Time</h3>
+              <p class="project-desc">
+                Perangkat pemantauan mikroklimat untuk lahan pertanian di Dusun Pringgading dengan pencatatan data otomatis ke Excel untuk analisis kondisi lingkungan.
+              </p>
+            </div>
+            <div class="tech-list">Arduino Uno · DHT22 · Soil Moisture Sensor · Data Logging</div>
+          </article>
+
+          <article class="project-card" data-category="robotika">
+            <div>
+              <span class="project-cat">Robotika · Proyek Perkuliahan</span>
+              <h3 class="project-title">Quadruped Robot (3D-Printed)</h3>
+              <p class="project-desc">
+                Perancangan dan perakitan robot berkaki empat menggunakan rangka hasil cetak 3D, PCB kustom ukuran 7×9 cm, modul relay, layar LCD I2C, dan delapan motor servo terkoordinasi.
+              </p>
+            </div>
+            <div class="tech-list">Arduino Nano · Custom PCB · 8× Servo · 3D Printing</div>
+          </article>
+
+          <article class="project-card" data-category="diy">
+            <div>
+              <span class="project-cat">DIY / Prototyping</span>
+              <h3 class="project-title">Palang Parkir Otomatis &amp; Display Lirik ESP32</h3>
+              <p class="project-desc">
+                Prototipe sistem palang parkir otomatis berbasis sensor inframerah dan servo motor, serta proyek eksperimen tampilan teks/lirik berjalan tersinkronisasi pada LCD 16×2 menggunakan ESP32.
+              </p>
+            </div>
+            <div class="tech-list">ESP32 · Arduino · IR Sensor · Servo · LCD 16×2 I2C</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Technical Specs -->
+      <section id="spesifikasi">
+        <div class="section-header">
+          <h2>Lembar Spesifikasi Kompetensi</h2>
+          <span class="section-index">03 / KEAHLIAN</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-col">
+            <h3>Hardware &amp; Embedded</h3>
+            <ul>
+              <li>ESP32, Arduino Uno &amp; Nano</li>
+              <li>Konfigurasi Raspberry Pi</li>
+              <li>Desain PCB &amp; Prototyping</li>
+              <li>Perakitan Panel</li>
+              <li>Perbaikan Elektronik</li>
+            </ul>
+          </div>
+          <div class="spec-col">
+            <h3>IoT, Sensor &amp; Kontrol</h3>
+            <ul>
+              <li>Sensor Gas (MQ-135), DHT22, Soil Moisture</li>
+              <li>AFM Data Logger, AWS, RFID, Incline</li>
+              <li>Mamdani Fuzzy Logic Modeling</li>
+              <li>Firebase Realtime Database</li>
+              <li>MIT App Inventor</li>
+            </ul>
+          </div>
+          <div class="spec-col">
+            <h3>Software &amp; MEP</h3>
+            <ul>
+              <li>Arduino IDE &amp; Proteus Simulation</li>
+              <li>Pemeliharaan HVAC / FCU / AHU</li>
+              <li>Laporan Energi (Listrik, Air, Gas)</li>
+              <li>Instalasi Kelistrikan Lapangan</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section id="prestasi">
+        <div class="section-header">
+          <h2>Prestasi Nasional</h2>
+          <span class="section-index">04 / KOMPETISI</span>
+        </div>
+        <div>
+          <div class="award-row">
+            <div class="award-year">2024</div>
+            <div>
+              <div class="award-title">Kontes Kapal Indonesia (KKI) — BPTI</div>
+              <div class="award-sub">Kategori: Performa Prototype PSV Fuel Engine Remote Control · Politeknik Perkapalan Negeri Surabaya</div>
+            </div>
+            <span class="award-badge">Juara Harapan 2</span>
+          </div>
+
+          <div class="award-row">
+            <div class="award-year">2023</div>
+            <div>
+              <div class="award-title">Kontes Kapal Cepat Tak Berawak Nasional (KKCTBN) — BPTI</div>
+              <div class="award-sub">Kategori: Performa Prototype Leisure Boat Fuel Engine Remote Control · Universitas Indonesia</div>
+            </div>
+            <span class="award-badge">Finalis</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>© 2026 Pangeran Antonius</span>
+      <span>Portofolio — Electronics &amp; IoT Engineer</span>
+    </footer>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tautan &amp; Kontak</h3>
+        <button class="btn-mono" id="closeContact" type="button">Tutup</button>
+      </div>
+      <div class="modal-links">
+        <a class="modal-link" href="mailto:antoniuspangeran@gmail.com">
+          <span>Email</span>
+          <span>antoniuspangeran@gmail.com →</span>
+        </a>
+        <a class="modal-link" href="https://www.linkedin.com/in/pangeranantonius" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <span>linkedin.com/in/pangeranantonius →</span>
+        </a>
+        <a class="modal-link" href="https://github.com/PangeranAntonius" target="_blank" rel="noopener">
+          <span>GitHub</span>
+          <span>PangeranAntonius →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Buka / Tutup Sidebar
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    sidebarToggle.addEventListener('click', () => {
+      document.body.classList.toggle('sidebar-closed');
+    });
+
+    // Active State untuk Menu Sidebar saat Diklik
+    const navLinks = document.querySelectorAll('#sidebarNav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // Dark Mode/ Light Mode Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'light' ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // Project Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Contact Modal
+    const modal = document.getElementById('contactModal');
+    const openBtn = document.getElementById('openContact');
+    const closeBtn = document.getElementById('closeContact');
+    openBtn.addEventListener('click', () => modal.classList.add('open'));
+    closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
